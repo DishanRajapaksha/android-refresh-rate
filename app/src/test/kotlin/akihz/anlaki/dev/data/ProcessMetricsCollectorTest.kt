@@ -87,7 +87,7 @@ class ProcessMetricsCollectorTest {
             startedAtIso = "2026-08-28T14:00:00Z",
             appVersionName = "0.0",
             appVersionCode = 42,
-            packageName = "akihz.anlaki.dev",
+            packageName = "com.kiloo.subwaysurf",
             deviceModel = "Pixel 9",
             deviceManufacturer = "Google",
             androidRelease = "15",

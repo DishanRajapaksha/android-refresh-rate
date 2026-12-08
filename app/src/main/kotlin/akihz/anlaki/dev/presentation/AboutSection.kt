@@ -18,7 +18,7 @@ import akihz.anlaki.dev.presentation.components.PreferenceGroup
 import akihz.anlaki.dev.presentation.components.PreferenceTemplate
 import akihz.anlaki.dev.presentation.changelog.ChangelogDialog
 
-private const val SOURCE_CODE_URL = "https://github.com/anlaki-py/akihz"
+private const val SOURCE_CODE_URL = "https://github.com/DishanRajapaksha/android-refresh-rate"
 private const val DONATION_URL = "https://ko-fi.com/unluky"
 
 /**
@@ -53,7 +53,7 @@ fun AboutSection(onVersionClick: () -> Unit) {
 
         PreferenceTemplate(
             title = "Source code",
-            description = "github.com/anlaki-py/akihz",
+            description = "github.com/DishanRajapaksha/android-refresh-rate",
             icon = Icons.Default.Code,
             onClick = { uriHandler.openUri(SOURCE_CODE_URL) }
         )

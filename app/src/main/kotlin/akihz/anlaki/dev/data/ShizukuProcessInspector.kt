@@ -71,11 +71,11 @@ internal object ShizukuProcessInspector {
             val sb = StringBuilder()
             sb.appendLine("PID | ARGS (via shell ps)")
             out.lineSequence().forEach { line ->
-                if (line.contains("akihz.anlaki.dev")) sb.appendLine(line.trim())
+                if (line.contains(BuildConfig.APPLICATION_ID)) sb.appendLine(line.trim())
             }
             // Also try to get detailed status via shell for each PID
             val pids = out.lineSequence().mapNotNull { line ->
-                if (!line.contains("akihz.anlaki.dev")) return@mapNotNull null
+                if (!line.contains(BuildConfig.APPLICATION_ID)) return@mapNotNull null
                 line.trim().split(Regex("\\s+")).firstOrNull()?.toIntOrNull()
             }.toList()
             if (pids.isNotEmpty()) {
@@ -99,7 +99,7 @@ internal object ShizukuProcessInspector {
         files.forEach { f ->
             val pid = f.name.toIntOrNull() ?: return@forEach
             val cmdline = runCatching { java.io.File(f, "cmdline").readBytes().decodeToString().replace('\u0000', ' ').trim() }.getOrNull() ?: return@forEach
-            if (!cmdline.contains("akihz.anlaki.dev")) return@forEach
+            if (!cmdline.contains(BuildConfig.APPLICATION_ID)) return@forEach
             val status = runCatching { java.io.File("/proc/$pid/status").readText() }.getOrNull() ?: ""
             val rss = status.lineSequence().firstOrNull { it.startsWith("VmRSS:") }?.trim() ?: "VmRSS: n/a"
             val threads = status.lineSequence().firstOrNull { it.startsWith("Threads:") }?.trim() ?: ""
@@ -113,13 +113,13 @@ internal object ShizukuProcessInspector {
         val pids = runShell("ps -A -o PID,ARGS").getOrNull()
             ?.lineSequence()
             ?.mapNotNull { line ->
-                if (!line.contains("akihz.anlaki.dev")) return@mapNotNull null
+                if (!line.contains(BuildConfig.APPLICATION_ID)) return@mapNotNull null
                 line.trim().split(Regex("\\s+")).firstOrNull()?.toIntOrNull()?.let { it to line.trim() }
             }?.toList() ?: emptyList()
         if (pids.isEmpty()) return emptyList()
         // For each PID, try to get status via shell for RSS/threads and stat for CPU
         return pids.mapNotNull { (pid, line) ->
-            val name = line.substringAfter(" ").trim().takeIf { it.isNotBlank() } ?: "akihz.anlaki.dev:refresh_rate_service"
+            val name = line.substringAfter(" ").trim().takeIf { it.isNotBlank() } ?: "${BuildConfig.APPLICATION_ID}:refresh_rate_service"
             // Use shell to cat status
             val status = runShell("cat /proc/$pid/status").getOrNull() ?: ""
             val rssKb = status.lineSequence().firstOrNull { it.startsWith("VmRSS:") }

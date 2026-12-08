@@ -12,9 +12,9 @@
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
   <a href="app/build.gradle.kts"><img src="https://img.shields.io/badge/Android-11%2B-green.svg" alt="Android 11+"></a>
-  <a href="https://github.com/DishanRajapaksha/akihz/releases/latest"><img src="https://img.shields.io/github/v/release/DishanRajapaksha/akihz?label=release" alt="Latest release"></a>
-  <a href="https://github.com/DishanRajapaksha/akihz/releases"><img src="https://img.shields.io/github/downloads/DishanRajapaksha/akihz/total?label=downloads" alt="Downloads"></a>
-  <a href="https://github.com/DishanRajapaksha/akihz/commits"><img src="https://img.shields.io/github/last-commit/DishanRajapaksha/akihz" alt="Last commit"></a>
+  <a href="https://github.com/DishanRajapaksha/android-refresh-rate/releases/latest"><img src="https://img.shields.io/github/v/release/DishanRajapaksha/android-refresh-rate?label=release" alt="Latest release"></a>
+  <a href="https://github.com/DishanRajapaksha/android-refresh-rate/releases"><img src="https://img.shields.io/github/downloads/DishanRajapaksha/android-refresh-rate/total?label=downloads" alt="Downloads"></a>
+  <a href="https://github.com/DishanRajapaksha/android-refresh-rate/commits"><img src="https://img.shields.io/github/last-commit/DishanRajapaksha/android-refresh-rate" alt="Last commit"></a>
   <a href="https://ko-fi.com/unluky"><img src="https://img.shields.io/badge/Ko--fi-F16061?logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
   <a href="https://shizuku.rikka.app/"><img src="https://img.shields.io/badge/Shizuku-required-orange" alt="Shizuku required"></a>
 </p>
@@ -25,8 +25,7 @@
 
 ## Download
 
-Download the latest APK from the [akiHz website](https://akihz.anlaki.dev/)
-or [GitHub Releases](https://github.com/DishanRajapaksha/akihz/releases/latest).
+Download the latest APK from [GitHub Releases](https://github.com/DishanRajapaksha/android-refresh-rate/releases/latest).
 Most modern phones use the `arm64-v8a` APK; choose the `universal` APK if you
 are unsure which architecture your device uses.
 

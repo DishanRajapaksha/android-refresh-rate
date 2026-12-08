@@ -5,6 +5,7 @@ import android.content.Context
 import android.os.Build
 import android.os.Debug
 import android.os.SystemClock
+import akihz.anlaki.dev.BuildConfig
 import androidx.core.content.getSystemService
 import java.io.File
 
@@ -54,7 +55,7 @@ class ProcessMetricsCollector(
     }
 
     private fun collectAppProcesses(uptime: Long): List<PerfProcessInfo> {
-        val pids = listAkihzPids()
+        val pids = listAppPids()
         return pids.mapNotNull { pid ->
             val name = readProcessName(pid) ?: return@mapNotNull null
             val (pssKb, rssKb) = readPssForPid(pid)
@@ -71,14 +72,14 @@ class ProcessMetricsCollector(
         }.sortedByDescending { it.pssKb }
     }
 
-    private fun listAkihzPids(): List<Int> {
+    private fun listAppPids(): List<Int> {
         // Prefer shell ps (sees shell UID's refresh_rate_service) when Shizuku is bound
         if (ShizukuHelper.isUserServiceBound()) {
             val res = ShizukuHelper.runShellCommand("ps -A -o PID,ARGS")
             if (res.isSuccess) {
                 val out = res.getOrNull() ?: ""
                 val pids = out.lineSequence().mapNotNull { line ->
-                    if (!line.contains("akihz.anlaki.dev")) return@mapNotNull null
+                    if (!line.contains(BuildConfig.APPLICATION_ID)) return@mapNotNull null
                     line.trim().split(Regex("\\s+")).firstOrNull()?.toIntOrNull()
                 }.toList()
                 if (pids.isNotEmpty()) return pids
@@ -90,7 +91,7 @@ class ProcessMetricsCollector(
             val pid = f.name.toIntOrNull() ?: return@mapNotNull null
             val cmdline = readFileContent(File(f, "cmdline").path) ?: runCatching { File(f, "comm").readText().trim() }.getOrNull()
             val name = cmdline?.replace('\u0000', ' ')?.trim()
-            if (!name.isNullOrBlank() && name.contains("akihz.anlaki.dev")) pid else null
+            if (!name.isNullOrBlank() && name.contains(BuildConfig.APPLICATION_ID)) pid else null
         }
     }
 

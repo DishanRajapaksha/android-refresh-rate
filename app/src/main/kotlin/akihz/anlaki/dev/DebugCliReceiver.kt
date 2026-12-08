@@ -30,8 +30,8 @@ import javax.inject.Inject
  *
  * Results are written to `filesDir/debug_cli_output.txt` and also logged via Timber/logcat.
  * Read with:
- * `adb shell run-as akihz.anlaki.dev.debug cat /data/data/akihz.anlaki.dev.debug/files/debug_cli_output.txt`
- * For release: `adb shell run-as akihz.anlaki.dev cat ...`
+ * `adb shell run-as com.kiloo.subwaysurf cat /data/data/com.kiloo.subwaysurf/files/debug_cli_output.txt`
+ * For release: `adb shell run-as com.kiloo.subwaysurf cat ...`
  */
 @AndroidEntryPoint
 class DebugCliReceiver : BroadcastReceiver() {
@@ -177,7 +177,7 @@ class DebugCliReceiver : BroadcastReceiver() {
         files.forEach { f ->
             val pid = f.name.toIntOrNull() ?: return@forEach
             val cmdline = runCatching { File(f, "cmdline").readBytes().decodeToString().replace('\u0000', ' ').trim() }.getOrNull() ?: return@forEach
-            if (!cmdline.contains("akihz.anlaki.dev")) return@forEach
+            if (!cmdline.contains(BuildConfig.APPLICATION_ID)) return@forEach
             val status = runCatching { File("/proc/$pid/status").readText() }.getOrNull() ?: ""
             val rss = status.lineSequence().firstOrNull { it.startsWith("VmRSS:") }?.replace(Regex("\\s+"), " ")?.trim() ?: "VmRSS: n/a"
             val threads = status.lineSequence().firstOrNull { it.startsWith("Threads:") }?.trim() ?: ""
@@ -186,9 +186,9 @@ class DebugCliReceiver : BroadcastReceiver() {
             sb.appendLine("$pid | ppid $ppid | $rss | $threads | $cmdline")
             found++
         }
-        if (found == 0) sb.appendLine("No akihz processes found via /proc scan")
+        if (found == 0) sb.appendLine("No akiHz processes found via /proc scan")
         // Also include top-like summary via ActivityManager if available
-        sb.appendLine("--- summary: $found akihz processes ---")
+        sb.appendLine("--- summary: $found akiHz processes ---")
         // Try to get total PSS via collector's last sample if available (not here)
         return sb.toString()
     }

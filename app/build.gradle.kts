@@ -39,7 +39,7 @@ android {
     defaultConfig {
         applicationId = "com.kiloo.subwaysurf"
         buildConfigField("boolean", "MAGICPAD_EXPERIMENT", "true")
-        buildConfigField("String", "UPDATE_REPOSITORY", "\"DishanRajapaksha/akihz\"")
+        buildConfigField("String", "UPDATE_REPOSITORY", "\"DishanRajapaksha/android-refresh-rate\"")
         minSdk = 30
         targetSdk = 36
         versionCode = (findProperty("versionCode") as? String)?.toIntOrNull() ?: 1
