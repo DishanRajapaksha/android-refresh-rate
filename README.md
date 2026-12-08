@@ -35,7 +35,7 @@ This personal fork uses the Android application ID `com.kiloo.subwaysurf` to tes
 
 The launcher name remains **akiHz MagicPad**. This is not Subway Surfers, uses no game assets, and is not affiliated with or endorsed by Kiloo. The package ID intentionally collides with the real game: Android cannot install both packages for the same user. Do not install this build if Subway Surfers is already installed unless you are prepared to remove the game and its local data first.
 
-A nearly invisible 1 dp pixel at the upper-right of the home title is the experiment switch. Tap its surrounding touch area to request 165 Hz for akiHz's foreground window through `WindowManager.LayoutParams.preferredRefreshRate`, alongside the existing Shizuku settings update. This is a per-window request, not a global override for other apps. Android's display scheduler and HONOR firmware can still decline the request; verify the actual panel mode with `cmd display get-active-mode 0` or the refresh-rate overlay. Firmware updates may change this behaviour.
+A nearly invisible 1 dp pixel at the upper-right of the home title is the experiment switch. Tap its surrounding touch area to request 165 Hz through Shizuku. The switch only works when the display reports 165 Hz as supported. Verify the actual panel rate with Android's refresh-rate overlay or the FPS monitor; selecting 165 Hz does not guarantee that every app renders 165 frames per second. Firmware updates may change this behaviour.
 
 This experiment is intended for personal testing on compatible HONOR firmware, not general distribution.
 
