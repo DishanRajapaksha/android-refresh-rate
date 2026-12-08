@@ -11,7 +11,7 @@ import dagger.hilt.android.AndroidEntryPoint
  * Direct entry point for performance-monitoring via CLI.
  *
  * Launch with:
- * `adb shell am start -n akihz.anlaki.dev.debug/akihz.anlaki.dev.presentation.PerformanceMonitorActivity`
+ * `adb shell am start -n com.kiloo.subwaysurf/akihz.anlaki.dev.presentation.PerformanceMonitorActivity`
  */
 @AndroidEntryPoint
 class PerformanceMonitorActivity : ComponentActivity() {

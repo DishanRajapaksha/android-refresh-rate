@@ -2,6 +2,9 @@
 
 package akihz.anlaki.dev.presentation
 
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,9 +33,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import akihz.anlaki.dev.BuildConfig
 import akihz.anlaki.dev.data.HomeDebugSettings
 import akihz.anlaki.dev.domain.TileRateSelection
 import akihz.anlaki.dev.presentation.components.HomeGroupOuterCornerRadius
@@ -66,17 +71,26 @@ fun RefreshRateScreen(
     modifier: Modifier = Modifier
 ) {
     val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val context = LocalContext.current
+    val onMagicPixelTapped = {
+        if (supportedRates.any { abs(it - 165f) < 1f }) {
+            onRateSelected(165f)
+            Toast.makeText(context, "MagicOS experiment: requesting 165 Hz", Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(context, "165 Hz is not reported as supported", Toast.LENGTH_SHORT).show()
+        }
+    }
     val displayedRates = if (debugSettings.showFakeRefreshRates) {
         HomeDebugSettings.previewRates(supportedRates)
     } else {
         supportedRates
     }
     if (isLoading && displayedRates.isEmpty()) {
-        HomeStateContainer(modifier, statusBarHeight) {
+        HomeStateContainer(modifier, statusBarHeight, onMagicPixelTapped) {
             LoadingState()
         }
     } else if (displayedRates.isEmpty()) {
-        HomeStateContainer(modifier, statusBarHeight) {
+        HomeStateContainer(modifier, statusBarHeight, onMagicPixelTapped) {
             EmptyState()
         }
     } else {
@@ -98,7 +112,7 @@ fun RefreshRateScreen(
                 .padding(start = 16.dp, top = statusBarHeight + 16.dp, end = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            HomeTitle()
+            HomeTitle(onMagicPixelTapped)
             Spacer(modifier = Modifier.height(16.dp))
             Box(
                 modifier = Modifier
@@ -176,6 +190,7 @@ private data class RateRow(
 private fun HomeStateContainer(
     modifier: Modifier,
     statusBarHeight: androidx.compose.ui.unit.Dp,
+    onMagicPixelTapped: () -> Unit,
     content: @Composable () -> Unit
 ) {
     Column(
@@ -185,22 +200,42 @@ private fun HomeStateContainer(
             .padding(top = statusBarHeight, bottom = 134.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        HomeTitle()
+        HomeTitle(onMagicPixelTapped)
         Spacer(modifier = Modifier.height(16.dp))
         content()
     }
 }
 
 @Composable
-private fun HomeTitle() {
-    Text(
-        text = "akiHz",
-        style = MaterialTheme.typography.displayMediumEmphasized,
-        fontWeight = if (LocalCuteDinoEnabled.current) FontWeight.Normal else null,
-        color = MaterialTheme.colorScheme.onBackground,
-        textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth()
-    )
+private fun HomeTitle(onMagicPixelTapped: () -> Unit) {
+    Box(
+        modifier = Modifier.fillMaxWidth(),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "akiHz",
+            style = MaterialTheme.typography.displayMediumEmphasized,
+            fontWeight = if (LocalCuteDinoEnabled.current) FontWeight.Normal else null,
+            color = MaterialTheme.colorScheme.onBackground,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+        )
+        if (BuildConfig.MAGICPAD_EXPERIMENT) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .size(48.dp)
+                    .clickable(onClick = onMagicPixelTapped),
+                contentAlignment = Alignment.Center
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(1.dp)
+                        .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.03f))
+                )
+            }
+        }
+    }
 }
 
 @Composable

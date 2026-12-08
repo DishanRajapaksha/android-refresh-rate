@@ -30,7 +30,7 @@
 - Direct activities (exported, bypass navigation):
   - `adb shell am start -n $PKG/akihz.anlaki.dev.presentation.CrashLogActivity`, opens Crash logs screen directly.
   - `adb shell am start -n $PKG/akihz.anlaki.dev.presentation.PerformanceMonitorActivity`, opens Performance monitoring directly.
-  - `$PKG` is `akihz.anlaki.dev.debug` (debug) or `akihz.anlaki.dev` (release); script auto-detects.
+  - `$PKG` is `com.kiloo.subwaysurf` (debug and release); script auto-detects.
 - MainActivity deep link (auto-unlocks `debugOptionsUnlocked`):
   - `adb shell am start -n $PKG/akihz.anlaki.dev.presentation.MainActivity --es akihz.extra.DEBUG_PAGE crash_logs|performance|home|categories`
   - Also supports `--es akihz.extra.DEBUG_PAGE crash|perf` via `AppDestination.fromDebugPage()`. Uses the `openDebugRequest` flow and the shared navigation stack.

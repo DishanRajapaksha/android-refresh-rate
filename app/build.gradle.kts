@@ -37,7 +37,9 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "akihz.anlaki.dev"
+        applicationId = "com.kiloo.subwaysurf"
+        buildConfigField("boolean", "MAGICPAD_EXPERIMENT", "true")
+        buildConfigField("String", "UPDATE_REPOSITORY", "\"DishanRajapaksha/akihz\"")
         minSdk = 30
         targetSdk = 36
         versionCode = (findProperty("versionCode") as? String)?.toIntOrNull() ?: 1
@@ -64,7 +66,6 @@ android {
     buildTypes {
         debug {
             isMinifyEnabled = false
-            applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
         }
         release {

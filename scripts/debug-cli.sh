@@ -38,8 +38,8 @@ else
   if [[ -n "$DEV" ]]; then ADB_ARGS=(-s "$DEV"); else ADB_ARGS=(); fi
 fi
 
-PKG_DEBUG="akihz.anlaki.dev.debug"
-PKG_RELEASE="akihz.anlaki.dev"
+PKG_DEBUG="com.kiloo.subwaysurf"
+PKG_RELEASE="com.kiloo.subwaysurf"
 
 detect_pkg() {
   if $ADB "${ADB_ARGS[@]}" shell pm list packages 2>/dev/null | grep -q "$PKG_DEBUG"; then

@@ -11,8 +11,7 @@ import dagger.hilt.android.AndroidEntryPoint
  * Direct entry point for crash-log debugging via CLI.
  *
  * Launch with:
- * `adb shell am start -n akihz.anlaki.dev.debug/akihz.anlaki.dev.presentation.CrashLogActivity`
- * or for release: `adb shell am start -n akihz.anlaki.dev/akihz.anlaki.dev.presentation.CrashLogActivity`
+ * `adb shell am start -n com.kiloo.subwaysurf/akihz.anlaki.dev.presentation.CrashLogActivity`
  */
 @AndroidEntryPoint
 class CrashLogActivity : ComponentActivity() {

@@ -7,6 +7,10 @@ Versions before `0.0.31` are reconstructed from the Git history.
 
 ## [Unreleased]
 
+### Added
+
+- Added an HONOR MagicPad refresh-rate experiment build.
+
 ## [0.0.55] - 2026-11-07
 
 ### Added

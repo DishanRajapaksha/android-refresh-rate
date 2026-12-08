@@ -240,6 +240,9 @@ jobs:
             sha256sum ./*.apk > checksums-sha256.txt
           )
 
+          PACKAGE_NAME=$(sed -n 's/^[[:space:]]*applicationId = "\([^"]*\)"/\1/p' app/build.gradle.kts | head -1)
+          test -n "$PACKAGE_NAME"
+
           ASSETS_JSON=$(
             for ABI in "${ABIS[@]}"; do
               FILE="akihz-${RELEASE_TAG}-${ABI}.apk"
@@ -258,9 +261,9 @@ jobs:
 
           jq -n \
             --arg schema_version "1" \
-            --arg package_name "akihz.anlaki.dev" \
-            --arg developer_name "anlaki" \
-            --arg developer_url "https://github.com/anlaki-py" \
+            --arg package_name "$PACKAGE_NAME" \
+            --arg developer_name "Dishan" \
+            --arg developer_url "https://github.com/DishanRajapaksha" \
             --arg version_name "$VERSION_NAME" \
             --argjson version_code "$VERSION_CODE" \
             --arg channel "$RELEASE_CHANNEL" \

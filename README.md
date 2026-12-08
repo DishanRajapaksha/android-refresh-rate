@@ -12,9 +12,9 @@
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
   <a href="app/build.gradle.kts"><img src="https://img.shields.io/badge/Android-11%2B-green.svg" alt="Android 11+"></a>
-  <a href="https://github.com/anlaki-py/akihz/releases/latest"><img src="https://img.shields.io/github/v/release/anlaki-py/akihz?label=release" alt="Latest release"></a>
-  <a href="https://github.com/anlaki-py/akihz/releases"><img src="https://img.shields.io/github/downloads/anlaki-py/akihz/total?label=downloads" alt="Downloads"></a>
-  <a href="https://github.com/anlaki-py/akihz/commits"><img src="https://img.shields.io/github/last-commit/anlaki-py/akihz" alt="Last commit"></a>
+  <a href="https://github.com/DishanRajapaksha/akihz/releases/latest"><img src="https://img.shields.io/github/v/release/DishanRajapaksha/akihz?label=release" alt="Latest release"></a>
+  <a href="https://github.com/DishanRajapaksha/akihz/releases"><img src="https://img.shields.io/github/downloads/DishanRajapaksha/akihz/total?label=downloads" alt="Downloads"></a>
+  <a href="https://github.com/DishanRajapaksha/akihz/commits"><img src="https://img.shields.io/github/last-commit/DishanRajapaksha/akihz" alt="Last commit"></a>
   <a href="https://ko-fi.com/unluky"><img src="https://img.shields.io/badge/Ko--fi-F16061?logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
   <a href="https://shizuku.rikka.app/"><img src="https://img.shields.io/badge/Shizuku-required-orange" alt="Shizuku required"></a>
 </p>
@@ -26,9 +26,19 @@
 ## Download
 
 Download the latest APK from the [akiHz website](https://akihz.anlaki.dev/)
-or [GitHub Releases](https://github.com/anlaki-py/akihz/releases/latest).
+or [GitHub Releases](https://github.com/DishanRajapaksha/akihz/releases/latest).
 Most modern phones use the `arm64-v8a` APK; choose the `universal` APK if you
 are unsure which architecture your device uses.
+
+## HONOR MagicPad 4 experiment
+
+This personal fork uses the Android application ID `com.kiloo.subwaysurf` to test a refresh-rate policy observed on the HONOR MagicPad 4 (YLE-W09, MagicOS 10). The firmware's `/vendor/etc/lm/QGPE.xml` lists that package among its ignored apps. A community report found that this identity allowed an app to reach 165 Hz, but the vendor's exact policy is undocumented and the result is not guaranteed.
+
+The launcher name remains **akiHz MagicPad**. This is not Subway Surfers, uses no game assets, and is not affiliated with or endorsed by Kiloo. The package ID intentionally collides with the real game: Android cannot install both packages for the same user. Do not install this build if Subway Surfers is already installed unless you are prepared to remove the game and its local data first.
+
+A nearly invisible 1 dp pixel at the upper-right of the home title is the experiment switch. Tap its surrounding touch area to request 165 Hz through Shizuku. The switch only works when the display reports 165 Hz as supported. Verify the actual panel rate with Android's refresh-rate overlay or the FPS monitor; selecting 165 Hz does not guarantee that every app renders 165 frames per second. Firmware updates may change this behaviour.
+
+This experiment is intended for personal testing on compatible HONOR firmware, not general distribution.
 
 ## Requirements
 

@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - beta
+      - magicpad-subwaysurf
     paths:
       - 'app/**'
       - 'build.gradle.kts'
@@ -19,6 +20,7 @@ on:
     branches:
       - main
       - beta
+      - magicpad-subwaysurf
     paths:
       - 'app/**'
       - 'build.gradle.kts'

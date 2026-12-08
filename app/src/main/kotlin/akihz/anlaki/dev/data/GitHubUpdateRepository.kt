@@ -1,6 +1,7 @@
 package akihz.anlaki.dev.data
 
 import android.os.Build
+import akihz.anlaki.dev.BuildConfig
 import akihz.anlaki.dev.domain.update.AppUpdate
 import akihz.anlaki.dev.domain.update.UpdateChannel
 import akihz.anlaki.dev.domain.update.selectUpdateApkName
@@ -13,9 +14,9 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
-private const val RELEASES_API = "https://api.github.com/repos/anlaki-py/akihz/releases?per_page=20"
+private val RELEASES_API = "https://api.github.com/repos/${BuildConfig.UPDATE_REPOSITORY}/releases?per_page=20"
 private const val METADATA_FILE = "release-metadata.json"
-private const val PACKAGE_NAME = "akihz.anlaki.dev"
+private val PACKAGE_NAME = BuildConfig.APPLICATION_ID
 
 /** HTTP failure returned by the GitHub update service. */
 internal class UpdateHttpException(val statusCode: Int) :
