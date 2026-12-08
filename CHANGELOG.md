@@ -10,6 +10,7 @@ Versions before `0.0.31` are reconstructed from the Git history.
 ### Added
 
 - Added an HONOR MagicPad refresh-rate experiment build.
+- The hidden MagicPad pixel now requests 165 Hz on akiHz's foreground window as well as updating Shizuku settings.
 
 ## [0.0.55] - 2026-11-07
 

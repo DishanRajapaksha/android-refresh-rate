@@ -2,6 +2,9 @@
 
 package akihz.anlaki.dev.presentation
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -76,8 +79,22 @@ fun RefreshRateScreen(
     val context = LocalContext.current
     val onMagicPixelTapped = {
         if (supportedRates.any { abs(it - 165f) < 1f }) {
+            // A settings write alone is not a window-level refresh-rate request.
+            // Ask Android's display scheduler to use 165 Hz for this app's window,
+            // then retain akiHz's existing Shizuku settings update as a fallback.
+            val activity = context.findActivity()
+            if (activity != null) {
+                val attributes = activity.window.attributes
+                attributes.preferredRefreshRate = 165f
+                activity.window.attributes = attributes
+            }
             onRateSelected(165f)
-            Toast.makeText(context, "MagicOS experiment: requesting 165 Hz", Toast.LENGTH_SHORT).show()
+            val message = if (activity != null) {
+                "MagicOS experiment: requesting 165 Hz for akiHz"
+            } else {
+                "165 Hz settings updated; window request unavailable"
+            }
+            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
         } else {
             Toast.makeText(context, "165 Hz is not reported as supported", Toast.LENGTH_SHORT).show()
         }
@@ -284,4 +301,11 @@ private fun EmptyState() {
             )
         }
     }
+}
+
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }
