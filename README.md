@@ -31,7 +31,7 @@ are unsure which architecture your device uses.
 
 ## HONOR MagicPad 4 experiment
 
-This personal fork uses the Android application ID `com.kiloo.subwaysurf` to test a refresh-rate policy observed on the HONOR MagicPad 4 (YLE-W09, MagicOS 10). The firmware's `/vendor/etc/lm/QGPE.xml` lists that package among its ignored apps. A community report found that this identity allowed an app to reach 165 Hz, but the vendor's exact policy is undocumented and the result is not guaranteed.
+This personal fork uses the Android application ID `com.kiloo.subwaysurf` to test a refresh-rate policy on the HONOR MagicPad 4 (YLE-W09), firmware `11.0.0.105(C431E10R103P1)`. On this device, `/vendor/etc/lm/QGPE.xml` places that package under `<IgnoredApps>`. This confirms that the firmware recognises the game package in its Qualcomm Gaming Performance Engine configuration; it does not, by itself, prove that matching the package ID lifts the refresh-rate restriction. That is what this experiment tests.
 
 The launcher name remains **akiHz MagicPad**. This is not Subway Surfers, uses no game assets, and is not affiliated with or endorsed by Kiloo. The package ID intentionally collides with the real game: Android cannot install both packages for the same user. Do not install this build if Subway Surfers is already installed unless you are prepared to remove the game and its local data first.
 
